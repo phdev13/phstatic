@@ -67,28 +67,52 @@ export const About: React.FC<AboutProps> = ({ onNavigate }) => {
             </motion.div>
           </div>
 
-          {/* Skills Grid */}
-          <div className="lg:w-1/2 w-full">
-            <h3 className="font-display font-bold text-2xl mb-8 text-center lg:text-left">Tech Stack</h3>
-            <div className="grid grid-cols-3 gap-6">
-              {SKILLS.map((skill, index) => (
-                <motion.div
-                  key={skill.name}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  whileHover={{ y: -5 }}
-                  className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center justify-center gap-3 transition-shadow hover:shadow-lg"
-                >
-                  <skill.icon size={40} className={skill.color} strokeWidth={1.5} />
-                  <span className="font-medium text-gray-700">{skill.name}</span>
-                </motion.div>
-              ))}
+          {/* Image + Skills Column */}
+          <div className="lg:w-1/2 w-full flex flex-col gap-12">
+            {/* Profile Photo */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="relative"
+            >
+              <div className="relative rounded-2xl overflow-hidden shadow-xl group">
+                {/* Gradient background */}
+                <div className="absolute inset-0 bg-gradient-to-br from-primary-400 to-primary-600 opacity-0 group-hover:opacity-10 transition-opacity duration-300 z-0" />
+                
+                <img 
+                  src="https://i.imgur.com/TNMBi27.jpeg" 
+                  alt="Philippe Boechat - Desenvolvedor Frontend"
+                  className="w-full h-auto object-cover rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300"
+                />
+                
+                {/* Overlay badge */}
+                <div className="absolute bottom-4 left-4 bg-white/95 backdrop-blur-sm px-4 py-2 rounded-full shadow-lg">
+                  <p className="text-sm font-semibold text-gray-900">Frontend Developer & UI Specialist</p>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Tech Stack */}
+            <div>
+              <h3 className="font-display font-bold text-2xl mb-8 text-center lg:text-left">Tech Stack</h3>
+              <div className="grid grid-cols-3 gap-4">
+                {SKILLS.map((skill, index) => (
+                  <motion.div
+                    key={skill.name}
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    whileHover={{ y: -5 }}
+                    className="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex flex-col items-center justify-center gap-3 transition-shadow hover:shadow-lg"
+                  >
+                    <skill.icon size={40} className={skill.color} strokeWidth={1.5} />
+                    <span className="font-medium text-gray-700 text-sm text-center">{skill.name}</span>
+                  </motion.div>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-  );
 };
